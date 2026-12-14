@@ -5629,7 +5629,7 @@
         <p>Rules trigger specific actions on a device once predefined conditions are met. There are two kinds of rules: <strong>General</strong> and <strong>Compliance</strong>.</p>
 <p>General rules reduce the need to continuously apply actions or policy settings. For example, you can set a condition to lock devices once they leave a specific geographical radius or apply a profile to them on certain days of the week. This makes general rules ideal for scenarios where you need different device behaviors in specific situations.</p>
 <p>Compliance rules define the security conditions a device must meet to be considered non-compliant. If devices meet the security conditions assigned to them, then preset actions are triggered &mdash; such as a notification to IT admins. Compliance is re-evaluated automatically as device properties change or rules are updated. When Knox Manage is integrated with Microsoft Intune as a Compliance Partner, access to protected resources, such as Microsoft 365 apps, is also granted or blocked. See <a href="https://docs.samsungknox.com/admin/knox-manage/new-console/connect-with-identity-providers/configure-microsoft-entra-id-conditional-access-with-knox-manage-device-compliance">Configure Knox Manage as a compliance partner for Microsoft Intune</a> to learn more.</p>
-<p>You can set up to 100 rules at a time.</p>
+<div class="notice-important"><p>You can set up to 100 rules at a time. Of the 100 rules:</p><ul><li>Up to 20 can be general rules with the Device Connection (Keepalive) condition.</li><li>Up to 25 can be compliance rules.</li></ul></div>
 <h2 id="create-a-general-rule">Create a general rule</h2>
 <p>General rules operate similarly to <a href="../../../original-console/configure/profile/set-up-profiles/configure-events-for-profiles/create-and-associate-event-types">event profiles</a> in the original console, but offer more actions. While event profiles only push profiles to devices once they meet the predefined conditions, rules also let you perform the following actions on devices: <strong>Remove all managed apps</strong>, <strong>Lock devices</strong>, <strong>Reboot devices</strong>, and <strong>Send push notification to devices</strong>.</p>
 <p>If you have assigned an event profile to a group in the original console, you must unassign it before you can assign a rule in the new console.</p>
@@ -6055,8 +6055,8 @@
 <p>The SIM condition applies rules when a physical SIM card is inserted or removed. On devices with more than one SIM, this condition applies only to the <strong>Authenticated SIM</strong>. You can identify that SIM in the device details panel.</p>
 <p>No additional configurations are needed to set this condition.</p>
 <h3 id="device-connection-keepalive">Device Connection (Keepalive)</h3>
-<p>The device connection condition applies rules based on the device&rsquo;s connection status to the Knox Manage server, similar to the keepalive feature in the original console. You can have up to 25 rules with this condition at a time.</p>
-<div class="notice-note"><p>To prevent duplicate configurations, if you  set up a keepalive configuration in the original console, you can’t configure this rule unless you delete it. The reverse also applies.</p></div>
+<p>The device connection condition applies rules based on the device&rsquo;s connection status to the Knox Manage server, similar to the keepalive feature in the original console. You can have up to 20 rules with this condition at a time.</p>
+<div class="notice-note"><p>To prevent duplicate configurations, if you set up a keepalive configuration in the original console, you can’t use this condition unless you delete the configuration. The reverse also applies.</p></div>
 <p>Under <strong>Check for device communication</strong>, set the number of days a device can go without communicating with the Knox Manage server before the rule triggers.</p>
 </li>
 <li>
