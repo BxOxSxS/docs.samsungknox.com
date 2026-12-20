@@ -196,7 +196,7 @@
       
       <li>
         <div>
-          <a class="body-5 text-black fw-light" href="../../knox-msp-portal.html">Introduction</a>
+          <a class="body-5 text-black fw-light" href="../index.html">Introduction</a>
         </div>
       </li>
         
@@ -257,7 +257,7 @@
           <div class="l-content-top mb-4">
             <div class="l-breadcrumb">
               <a class="fw-light text-black" href="../../index.html">Home</a><span> /</span>
-<a class="fw-light text-black" href="../../knox-msp-portal.html">Knox MSP Portal</a><span> /</span>
+<a class="fw-light text-black" href="../index.html">Knox MSP Portal</a><span> /</span>
 
             </div>
             <div class="mt-4">
@@ -265,7 +265,7 @@
             </div>
             
 
-  <p><span>Last updated February  10th, 2026</span></p>
+  <p><span>Last updated December  16th, 2026</span></p>
 
 
     
@@ -282,6 +282,11 @@
 
       
       
+      
+      
+      
+      
+        
       
       
       
@@ -383,7 +388,15 @@
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  ]
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><h2 id="troubleshooting">Troubleshooting</h2>
+</span></span></code></pre></div><h2 id="link-an-existing-customer">Link an existing customer</h2>
+<p>To link an existing Knox customer to your MSP account, send a single <code>POST /msp/v1/managedCustomers/link</code> request with an access token that has the <code>msp.customers</code> scope. The API checks the request in two stages.</p>
+<ol>
+<li>It identifies the customer using <code>customerId</code>.</li>
+<li>It verifies the customer&rsquo;s admin using <code>emailOrAccountId</code>. For a standard Samsung account, provide the admin&rsquo;s email address. For Samsung account for Business, provide the admin&rsquo;s account ID.</li>
+</ol>
+<p>Include <code>managedServices</code> and <code>managementType</code> in the same request. If the admin&rsquo;s email address or account ID doesn&rsquo;t match, the API returns HTTP <code>400</code> with code <code>4002143</code> (<code>EMAIL_OR_ACCOUNT_ID_DOES_NOT_MATCH_THE_ADMIN</code>).</p>
+<p>For a request example and field details, see <a href="../api#tag/Customer-operations/operation/addExistingManagedCustomer">Link existing customer to MSP account</a>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <p>If you encounter issues with your integration, check these common problems:</p>
 <ol>
 <li>
@@ -402,7 +415,7 @@
 <p><strong>Data validation</strong>: Ensure that the data you&rsquo;re sending to the API meets all validation requirements. Check for issues like invalid email formats, incorrect country codes, or missing required fields.</p>
 </li>
 </ol>
-<p>If you still need help, create a <a href="https://docs.samsungknox.com/dev/fundamentals/support">support ticket</a>. Include detailed information about the error, including the endpoint you were calling, request/response details (with sensitive data redacted), and any error codes received.</p>
+<p>If you still need help, create a <a href="../../fundamentals/support">support ticket</a>. Include detailed information about the error, including the endpoint you were calling, request/response details (with sensitive data redacted), and any error codes received.</p>
 
             
           </div>
@@ -418,6 +431,7 @@
     <li><a href="#step-2--request-cloud-apps-access">Step 2 &mdash; Request Cloud Apps access</a></li>
     <li><a href="#step-3--generate-an-access-token">Step 3 &mdash; Generate an access token</a></li>
     <li><a href="#step-4--verify-your-integration">Step 4 &mdash; Verify your integration</a></li>
+    <li><a href="#link-an-existing-customer">Link an existing customer</a></li>
     <li><a href="#troubleshooting">Troubleshooting</a></li>
   </ul>
 </nav>
@@ -600,7 +614,7 @@
             
             <li>
               <a
-                href="https://docs.samsungknox.com/dev/fundamentals/support"
+                href="../../fundamentals/support"
                 class="body-5 d-flex align-items-center text-black fw-light pe-auto text-decoration-none"
                 >Get support</a
               >

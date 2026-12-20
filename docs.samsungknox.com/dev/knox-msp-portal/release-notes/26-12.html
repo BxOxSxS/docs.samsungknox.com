@@ -17,6 +17,7 @@
 <head>
   <meta charset="utf-8">
   
+  <meta name="description" content="Release notes for the 26.12 version of Knox MSP Portal API">
   
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CV8C3DHP6P"></script>
   <script>
@@ -37,7 +38,7 @@
   
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P24TWCG');</script><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Knox Service Plugin  | Managed configurations  | Samsung Knox Documentation</title>
+  <title>Knox MSP Portal 26.12 release notes  | Knox MSP Portal  | Samsung Knox Documentation</title>
   <meta http-equiv="content-language" content="en">
   <meta name="language" content="en">
   <script src="../../assets/js/bundle.js"></script>
@@ -165,7 +166,7 @@
   <a href="../../knox-mobile-enrollment" >Knox Mobile Enrollment</a>
   </li>
 <li>
-  <a href="../../knox-msp-portal" >Knox MSP Portal</a>
+  <a href="../../knox-msp-portal" class="active-drop-item">Knox MSP Portal</a>
   </li>
 <li>
   <a href="../../knox-webhook-notification" >Knox Webhook Notification</a>
@@ -181,14 +182,14 @@
   <a href="../../knox-attestation" >Knox Attestation</a>
   </li>
 <li>
-  <a href="../../managed-configurations" class="active-drop-item">Managed configurations</a>
+  <a href="../../managed-configurations" >Managed configurations</a>
   </li>
 </ul>
   </li>
 </ul>
     </nav>
   </div>
-</div><h3 class="body-3 mt-4 ps-2">Managed configurations</h3>
+</div><h3 class="body-3 mt-4 ps-2">Knox MSP Portal</h3>
   <nav class="side-nav">
     <ul class="ps-2">
       
@@ -206,7 +207,7 @@
     
     
     <div class="d-flex justify-content-between">
-      <a class="body-5 text-black fw-light" href="../deploy-managed-configurations/index.html">Deploy managed configurations</a>
+      <a class="body-5 text-black fw-light" href="../get-started/index.html">Get started</a>
     </div>
     
     </li>
@@ -219,7 +220,7 @@
     
     
     <div class="d-flex justify-content-between">
-      <a class="body-5 text-black fw-light" href="../faq/index.html">FAQ</a>
+      <a class="body-5 text-black fw-light" href="../api/index.html">API reference</a>
     </div>
     
     </li>
@@ -232,7 +233,7 @@
     
     
     <div class="d-flex justify-content-between">
-      <a class="body-5 text-black active" href="index.html">Knox Service Plugin</a>
+      <a class="body-5 text-black fw-light" href="../error-codes/index.html">Error codes</a>
     </div>
     
     </li>
@@ -243,12 +244,20 @@
   
     <li class="mt-2">
     
-    
     <div class="d-flex justify-content-between">
-      <a class="body-5 text-black fw-light" href="../samsung-email/index.html">Samsung Email</a>
+      <a class="body-5 text-black fw-light" href="index.html">Release notes</a>
     </div>
-    
-    </li>
+      
+    <div id="sub-knox-msp-portal-release-notes-26-12">
+      <ul>
+        <li>
+          <div class="d-flex justify-content-between">
+            <a class="body-5 text-black active" href="26-12.html">Knox MSP Portal 26.12 release notes</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+      </li>
   </ul>
   </nav>
 </aside></div>
@@ -257,15 +266,17 @@
           <div class="l-content-top mb-4">
             <div class="l-breadcrumb">
               <a class="fw-light text-black" href="../../index.html">Home</a><span> /</span>
-<a class="fw-light text-black" href="../index.html">Managed configurations</a><span> /</span>
+<a class="fw-light text-black" href="../index.html">Knox MSP Portal</a><span> /</span>
+<a class="fw-light text-black" href="index.html">Knox MSP Portal release notes</a><span> /</span>
 
             </div>
             <div class="mt-4">
-              <h1>Knox Service Plugin</h1>
+              <h1>Knox MSP Portal 26.12 release notes</h1>
             </div>
             
 
-  
+  <p><span>Last updated December  16th, 2026</span></p>
+
 
     
 
@@ -283,8 +294,6 @@
       
       
       
-      
-      
         
       
       
@@ -295,208 +304,14 @@
       
       
       
-        
       
-      
-      
-      
-      
-        
-      
-      <p>If you are not already familiar with the Knox Service Plugin, browse the <a href="../../../admin/knox-platform-for-enterprise/knox-service-plugin/index.html" target="_blank">Knox Service Plugin Admin Guide</a> and <a href="../../../admin/knox-platform-for-enterprise/knox-service-plugin/release-notes/index.html" target="_blank">Release Notes</a>.</p>
-<p>Minimally, to support managed configurations, you can use an iframe to display configurable settings, as described in <a href="../deploy-managed-configurations">Deploy managed configurations</a>. To support the Knox Service Plugin implementation of OEMConfig, you must support the following:</p>
-<ul>
-<li><strong>advanced app restrictions</strong> &mdash; including multi-level nested schema to render managed configuration of the Knox Service Plugin. Note the special considerations in Schema section that follows, and ensure support for these features.</li>
-<li><strong>feedback channel</strong> &mdash; based on an SDK provided by Google, to fetch results back from the Knox Service Plugin Agent and display them on your web console.</li>
-</ul>
-<h2 id="schema">Schema</h2>
-<p>Considering the extensive Samsung Knox feature set, readability and usability is a major concern. To address potential usability concerns, the Knox Service Plugin uses a schema with up to four nesting levels with a combination of:</p>
-<ul>
-<li><code>&lt;bundle&gt;</code></li>
-<li><code>&lt;bundle_array&gt;</code></li>
-<li>one of the basic types: <code>boolean</code>, <code>string</code>, <code>integer</code>, <code>choice</code>, and <code>multi-select</code></li>
-</ul>
-<p>In particular, you should note that the OEMConfig (advanced app restrictions) schema relaxes the constraints that a normal application restrictions schema places on applications that have managed configurations. For example, a bundle can exist outside of a bundle_array and more than two levels of nesting is allowed.</p>
-<p>The image below shows the high level categories of policies and common configurations. It has four main components.</p>
-<ol>
-<li>
-<p><strong>Basic elements</strong> &mdash; General operational controls for the Knox Service Plugin. For example, turn on debug mode or input a Knox Platform for Enterprise license key.</p>
-</li>
-<li>
-<p><strong>Device-wide policies section</strong> &mdash; Device Owner (DO) policy controls. These are of global scope.</p>
-</li>
-<li>
-<p><strong>Work profile policies section</strong> &mdash; Profile Owner (PO) policy controls. These apply to only the Knox Workspace.</p>
-</li>
-<li>
-<p><strong>Common configurations</strong> &mdash; Specific configuration properties that are used in conjunction with policy controls. For example, VPN profile settings, APN settings, or DeX customization settings. These can be used on either device-wide policies or work profile policies.</p>
-</li>
-</ol>
-
-
-
-
-
-
-
-
-<p><img src="../assets/Policies.png" class="img-fluid img-thumbnail" alt="KSP policies" /></p>
-<p>You can set up a simple iframe to show the Knox Service Plugin schema file. For details, see the <a href="../deploy-managed-configurations#render-an-iframe">General Steps</a>. For an example of what the Knox Service Plugin schema looks like, see the <a href="../../../admin/knox-platform-for-enterprise/knox-service-plugin/policies.html" target="_blank">Knox Service Plugin admin guide</a>.</p>
-<p>Note a few salient points on the schema and elements used by the Knox Service Plugin:</p>
-<ul>
-<li>
-<p>Uses 4 levels of nesting in its schema, which the MDM console should be able to parse and handle while rendering the UI.</p>
-</li>
-<li>
-<p>Uses an element of <strong>hidden</strong> restriction type (for example, <code>android:restrictionType=&quot;hidden&quot;</code>) that the MDM console should not display to the user, but must pass to the device along with the rest of managed configuration data to the Knox Service Plugin. An example of this type of data is <code>schema version</code>, which helps the Knox Service Plugin recognize and parse the incoming data elements appropriately.</p>
-</li>
-<li>
-<p>Uses the following types of bundles:</p>
-<ul>
-<li>
-<p>Bundle within bundle &mdash; Biometric authentication inside Password policy</p>
-</li>
-<li>
-<p>Bundle-array within bundle &mdash; Application shortcuts within DeX Configuration</p>
-</li>
-<li>
-<p>Bundle within a bundle-array &mdash; Single VPN profile within VPN Profiles array</p>
-</li>
-</ul>
-</li>
-<li>
-<p>Specifies default values for elements of type <code>boolean</code>, <code>string</code>, <code>integer</code>, <code>choice</code>, and <code>multi-select</code>. The MDM console should honor these values when loading the schema from Play store to render UI for customers.</p>
-</li>
-</ul>
-<h2 id="use-models">Use models</h2>
-<p>The Knox Service Plugin Agent supports Android Enterprise deployments based on DO, PO, and COMP modes. However, the Knox Service Plugin does not support legacy deployments such as Knox Workspace Corporate Liable (CL) and Container Only Mode (COM).</p>
-<div class="overflow-auto my-3"><table>
-  <thead>
-      <tr>
-          <th>Deployment Mode</th>
-          <th>Supported OS version</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>DO mode</td>
-          <td>Android O and above, with Knox 3.x</td>
-      </tr>
-      <tr>
-          <td>PO and COMP mode</td>
-          <td>Android P and above, with Knox 3.2.1</td>
-      </tr>
-  </tbody>
-</table></div>
-<h2 id="use-cases-to-test">Use cases to test</h2>
-<p>We suggest testing your system with the following Knox Service Plugin use cases:</p>
-<ul>
-<li>
-<p>Use the console to find the Knox Service Plugin Agent in the Google Play store, set up, and save Knox policies using the agent.</p>
-</li>
-<li>
-<p>Publish the policy to one or more devices. Install the Knox Service Plugin on target device and upon launch it will execute the Knox policies.</p>
-</li>
-<li>
-<p>Use the console to modify an existing policy and push an updated policy to an already provisioned device.</p>
-</li>
-<li>
-<p>Check operation on a device with Android P and optionally on a device with Android O.</p>
-</li>
-<li>
-<p>Check operation by deployment mode: DO and PO.</p>
-</li>
-<li>
-<p>If the MDM supports a feedback channel, then also test that results from the Knox Service Plugin are received and displayed on the console.</p>
-</li>
-</ul>
-<h2 id="additional-recommendations">Additional recommendations</h2>
-<p>There are a few additional recommendations to consider when supporting the Knox Service Plugin, including:</p>
-<ul>
-<li>
-<p>Support OEMConfig apps differently on the MDM console, as compared to normal applications that support managed configurations. This is because some steps and options typically supported for normal apps such as <strong>enforce VPN</strong> may not apply for OEMConfig app.</p>
-</li>
-<li>
-<p>We strongly recommend enabling the <strong>auto update</strong> setting for the OEMConfig apps. This reduces issues when an IT Admin uses a newer version of the Knox Service Plugin to set a policy on the console, while some of the managed devices use an older version of the Knox Service Plugin, and consequently cannot apply the policies.</p>
-</li>
-<li>
-<p>Restrict users from deleting individual policies or policy groups on the console, as this might cause issues in subsequent policy updates if a user wants to add back a deleted policy.</p>
-</li>
-<li>
-<p>Include all the elements in the managed configuration data pushed to the Knox Service Plugin, even if IT admin did not modify some policies while editing the configurations. The Knox Service Plugin can then correctly identify delta and interdependencies.</p>
-</li>
-<li>
-<p>Remember to not show <strong>hidden</strong> restriction types to users. Hidden restrictions are reserved for the MDM backend and/or the Knox Service Plugin only.</p>
-</li>
-<li>
-<p>An MDM Agent that supports Knox Platform for Enterprise Premium License activation should continue to do it.</p>
-</li>
-</ul>
-<h2 id="permissions">Permissions</h2>
-<p>As described in <a href="../../knox-sdk/get-started/declare-permissions">Declare Knox permissions</a>, do <strong>not</strong> declare the selective permissions meta tag in the Android manifest file. By leaving out this tag, your app will get all Knox permissions, which are needed by the Knox Service Plugin by default.</p>
-<h2 id="license-handling">License handling</h2>
-<p>The Knox Service Plugin supports license activation but there are nuances in the behavior. The Knox Service Plugin cannot deactivate license since DO or work profile un-enrollment most often involves wiping device data including the Knox Service Plugin application. In such cases, the license seat is usually released by Knox license service with Automatic Seat Release mechanism after a 60-day inactivity period.</p>
-<p>To enable seamless experience for IT Admins and to ensure that Android O devices can also benefit from the Knox Service Plugin:</p>
-<ul>
-<li>We recommend that you continue to support the Knox Platform for Enterprise Premium License on the console along with activation and deactivation in their device agent, as they have in the past.</li>
-<li>As recommended by Google, MDMs call <code>wipeData</code> following DO and PO un-enrollment.</li>
-</ul>
-<h2 id="knox-service-plugin-app-for-reference">Knox Service Plugin app for reference</h2>
-<p>As part of OEMConfig development, you can refer to the Knox Service Plugin app published at <code>https://play.google.com/store/apps/details?id=com.samsung.android.knox.kpu</code>. This can help test console UI and deliver managed configurations to the Knox Service Plugin app using the Managed Google Play store.</p>
-<p>To try out the Knox Service Plugin app, follow these steps. For detailed steps on how to set up policy and test, refer to <a href="../../../admin/knox-platform-for-enterprise/knox-service-plugin/apply-basic-policies/index.html" target="_blank">Apply basic policies</a>.</p>
-<ul>
-<li>
-<p>On the console:</p>
-<ul>
-<li>
-<p>Use managed Play store to search for <strong>Knox Service Plugin</strong> and add it to the list of approved apps.</p>
-</li>
-<li>
-<p>Set up a Knox policy as managed configuration. The exact steps depend on the MDM console. To see how to set up the Knox Service Plugin in different MDM consoles, see the <a href="../../../admin/knox-platform-for-enterprise/knox-service-plugin/welcome/index.html" target="_blank">Knox Service Plugin Admin Guide</a>.</p>
-</li>
-<li>
-<p>Save the configuration and publish to one or more test devices, running Android O or P and DO deployment.</p>
-</li>
-</ul>
-</li>
-<li>
-<p>On the test device running Android P (with Knox 3.2.1 or later):</p>
-<ul>
-<li>
-<p>Follow the normal device provisioning steps required for the MDM.</p>
-</li>
-<li>
-<p>Verify that the Knox Service Plugin app is installed by the Google Play store client.</p>
-</li>
-<li>
-<p>If <strong>verbose mode</strong> is enabled, then check that the Knox Service Plugin agent shows a log printed on UI to confirm that managed configuration is received correctly.</p>
-</li>
-<li>
-<p>If <strong>verbose mode</strong> is off, then check that the Knox Service Plugin shows a notification indicating that Knox policies are processed successfully.</p>
-</li>
-</ul>
-</li>
-<li>
-<p>If the test device is running Android O (with Knox 3.x):</p>
-<ul>
-<li>
-<p>Follow the normal device provisioning steps required for the MDM.</p>
-</li>
-<li>
-<p>Verify that the Knox Service Plugin app is installed by the Google Play store client.</p>
-</li>
-<li>
-<p>Manually launch the app.</p>
-</li>
-<li>
-<p>Click on <strong>Apply latest policies</strong>.</p>
-</li>
-<li>
-<p>Check the log on the UI to confirm that managed configuration is received correctly.</p>
-</li>
-</ul>
-</li>
-</ul>
+        <h2 id="updates">Updates</h2>
+<h3 id="support-for-customer-admin-verification">Support for customer admin verification</h3>
+<p>The <a href="../api#tag/Customer-operations/operation/addExistingManagedCustomer">Link existing customer to MSP account</a> endpoint now includes a required <code>emailOrAccountId</code> field to specify the customer admin&rsquo;s Samsung email or Samsung account for Business account ID. If the email address or account ID doesn&rsquo;t match the customer&rsquo;s admin, the API returns error code <code>4002143</code> (<code>EMAIL_OR_ACCOUNT_ID_DOES_NOT_MATCH_THE_ADMIN</code>). For request details, see <a href="../get-started#link-an-existing-customer">Link an existing customer</a>.</p>
+<div class="notice-important"><p>Update any integration that calls <code>POST /managedCustomers/link</code> to include <code>emailOrAccountId</code>. Existing customers who are already linked aren’t impacted by this change.</p></div>
+<hr>
+<p>See <a href="../api/index.html" target="_blank">Knox MSP Portal API reference</a> for more information.</p>
+<a href="index.html"  class="btn d-inline-block button-subtle">Back to release notes</a>
 
             
           </div>
@@ -507,13 +322,11 @@
 <aside class="table-of-headings" style="height: auto">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#schema">Schema</a></li>
-    <li><a href="#use-models">Use models</a></li>
-    <li><a href="#use-cases-to-test">Use cases to test</a></li>
-    <li><a href="#additional-recommendations">Additional recommendations</a></li>
-    <li><a href="#permissions">Permissions</a></li>
-    <li><a href="#license-handling">License handling</a></li>
-    <li><a href="#knox-service-plugin-app-for-reference">Knox Service Plugin app for reference</a></li>
+    <li><a href="#updates">Updates</a>
+      <ul>
+        <li><a href="#support-for-customer-admin-verification">Support for customer admin verification</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
 </aside>

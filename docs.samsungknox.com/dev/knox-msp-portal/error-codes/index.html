@@ -196,7 +196,7 @@
       
       <li>
         <div>
-          <a class="body-5 text-black fw-light" href="../../knox-msp-portal.html">Introduction</a>
+          <a class="body-5 text-black fw-light" href="../index.html">Introduction</a>
         </div>
       </li>
         
@@ -257,7 +257,7 @@
           <div class="l-content-top mb-4">
             <div class="l-breadcrumb">
               <a class="fw-light text-black" href="../../index.html">Home</a><span> /</span>
-<a class="fw-light text-black" href="../../knox-msp-portal.html">Knox MSP Portal</a><span> /</span>
+<a class="fw-light text-black" href="../index.html">Knox MSP Portal</a><span> /</span>
 
             </div>
             <div class="mt-4">
@@ -265,7 +265,7 @@
             </div>
             
 
-  <p><span>Last updated July  29th, 2026</span></p>
+  <p><span>Last updated December  16th, 2026</span></p>
 
 
     
@@ -284,6 +284,11 @@
       
       
       
+        
+      
+      
+      
+      
         <p>The Knox MSP Portal API uses HTTP response codes to indicate the success or failure of a request. A 2xx response code indicates success, a 4xx response code indicates a client-side error due to request inputs, and a 5xx response code indicates a server-side error. There are also custom error codes specific to the Knox MSP Portal API, which are listed below.</p>
 <h2 id="error-object">Error object</h2>
 <p>Each error response contains a JSON body with additional information about the error. Error objects have the following attributes:</p>
@@ -297,19 +302,19 @@
   </thead>
   <tbody>
       <tr>
-          <td><code>transactionalId</code></td>
+          <td><code>transactionId</code></td>
           <td>String</td>
-          <td>A string used to identify the exact transaction that returned the error object</td>
+          <td>A string used to identify the exact transaction that returned the error object. If you need help troubleshooting an error, include the transaction ID when you <a href="../../fundamentals/support">submit a support ticket</a></td>
       </tr>
       <tr>
           <td><code>code</code></td>
           <td>String</td>
-          <td>The name of the error code.</td>
+          <td>The <a href="#knox-msp-portal-error-codes">custom error code</a> number, returned as a string</td>
       </tr>
       <tr>
-          <td><code>errorCode</code></td>
+          <td><code>errorKey</code></td>
           <td>String</td>
-          <td>The <a href="#knox-msp-portal-error-codes">custom error code</a> number</td>
+          <td>The name of the error code, which matches <code>code</code></td>
       </tr>
       <tr>
           <td><code>errorMessage</code></td>
@@ -320,10 +325,10 @@
 </table></div>
 <p>Following is an example 403 response:</p>
 <div class="highlight"><pre tabindex="0" style=";-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>    <span style="color:#008000;font-weight:bold">&#34;transactionalId&#34;</span>: <span style="color:#ba2121">&#34;6m789un9-....-n9wre821m26m&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#008000;font-weight:bold">&#34;code&#34;</span>: <span style="color:#ba2121">&#34;AUTHORIZATION_FAIL&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#008000;font-weight:bold">&#34;errorCode&#34;</span>: <span style="color:#ba2121">&#34;4030000&#34;</span>,
-</span></span><span style="display:flex;"><span>    <span style="color:#008000;font-weight:bold">&#34;errorMessage&#34;</span>: <span style="color:#ba2121">&#34;The current user is unauthorized to use this service.&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#008000;font-weight:bold">&#34;transactionId&#34;</span>: <span style="color:#ba2121">&#34;5c5194d6a1bd6db10e48d6a6d8cbe9cb&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#008000;font-weight:bold">&#34;code&#34;</span>: <span style="color:#ba2121">&#34;4030000&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#008000;font-weight:bold">&#34;errorKey&#34;</span>: <span style="color:#ba2121">&#34;AUTHORIZATION_FAIL&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#008000;font-weight:bold">&#34;errorMessage&#34;</span>: <span style="color:#ba2121">&#34;The current user is not authorized to use this service.&#34;</span>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><h2 id="standard-http-error-codes">Standard HTTP error codes</h2>
 <p>The following table lists the most common HTTP error responses:</p>
@@ -344,7 +349,7 @@
       <tr>
           <td>206</td>
           <td>Partial Content</td>
-          <td>The request was partially successful</td>
+          <td>The request was partially successful. For example, the customer account was created but the Knox Manage tenant couldn&rsquo;t be created</td>
       </tr>
       <tr>
           <td>400</td>
@@ -431,8 +436,8 @@
       </tr>
       <tr>
           <td>4002109</td>
-          <td>SERVICE_NOT_VALID_SCP</td>
-          <td>The Knox MSP Portal API does not support Samsung Care Plus.</td>
+          <td>SERVICE_NOT_VALID_SCB</td>
+          <td>Samsung Care+ for Business can&rsquo;t be added through the Knox MSP Portal API. You can add this service in the Knox MSP Portal instead.</td>
       </tr>
       <tr>
           <td>4002110</td>
@@ -560,6 +565,11 @@
           <td>Field cannot start or end with, or include consecutive disallowed characters.</td>
       </tr>
       <tr>
+          <td>4002143</td>
+          <td>EMAIL_OR_ACCOUNT_ID_DOES_NOT_MATCH_THE_ADMIN</td>
+          <td>The email or account ID doesn&rsquo;t match the admin&rsquo;s.</td>
+      </tr>
+      <tr>
           <td>40100001</td>
           <td>ACCESS_TOKEN_EXPIRED</td>
           <td>The access token has expired.</td>
@@ -581,8 +591,31 @@
       </tr>
       <tr>
           <td>5000000</td>
-          <td>FAILURE</td>
+          <td>INTERNAL_SERVER_ERROR</td>
           <td>Internal Server Error.</td>
+      </tr>
+  </tbody>
+</table></div>
+<h2 id="knox-msp-portal-success-codes">Knox MSP Portal success codes</h2>
+<p>Successful responses also contain a <code>code</code> value:</p>
+<div class="overflow-auto my-3"><table>
+  <thead>
+      <tr>
+          <th>Code</th>
+          <th>HTTP status</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2000000</td>
+          <td>200</td>
+          <td>The operation was successful.</td>
+      </tr>
+      <tr>
+          <td>2062100</td>
+          <td>206</td>
+          <td>The customer account was created, but the Knox Manage tenant couldn&rsquo;t be created.</td>
       </tr>
   </tbody>
 </table></div>
@@ -604,6 +637,7 @@
     <li><a href="#error-object">Error object</a></li>
     <li><a href="#standard-http-error-codes">Standard HTTP error codes</a></li>
     <li><a href="#knox-msp-portal-error-codes">Knox MSP Portal error codes</a></li>
+    <li><a href="#knox-msp-portal-success-codes">Knox MSP Portal success codes</a></li>
     <li><a href="#troubleshooting">Troubleshooting</a>
       <ul>
         <li><a href="#if-your-request-returns-a-4xx-level-error">If your request returns a 4xx level error</a></li>
@@ -791,7 +825,7 @@
             
             <li>
               <a
-                href="https://docs.samsungknox.com/dev/fundamentals/support"
+                href="../../fundamentals/support"
                 class="body-5 d-flex align-items-center text-black fw-light pe-auto text-decoration-none"
                 >Get support</a
               >
