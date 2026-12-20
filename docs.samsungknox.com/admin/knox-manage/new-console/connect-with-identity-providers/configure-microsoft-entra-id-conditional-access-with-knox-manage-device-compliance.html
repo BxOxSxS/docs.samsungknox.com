@@ -3256,7 +3256,7 @@
     
     
     <div class="d-flex justify-content-between">
-      <a class="body-5 text-black fw-light" href="../../original-console/configure/applications/manage-applications/modify-applications/index.html">Modify applications</a>
+      <a class="body-5 text-black fw-light" href="../../original-console/configure/applications/manage-applications/modify-uninstall-and-delete-apps/index.html">Modify, uninstall, and delete apps</a>
     </div>
     
     </li>
@@ -5576,7 +5576,7 @@
             </div>
             
 
-  <p><span>Last updated November  6th, 2026</span></p>
+  <p><span>Last updated December  11th, 2026</span></p>
 
 
     
@@ -5592,6 +5592,11 @@
 
 
       
+      
+      
+      
+      
+        
       
       
       
@@ -5647,7 +5652,7 @@
 <h3 id="admin-role-and-permission-requirements">Admin role and permission requirements</h3>
 <p>To complete the setup, you, and collaborators in your company, need accounts on each platform below with the following admin roles:</p>
 <ul>
-<li>Microsoft Intune &mdash; Intune Administrator or Global Administrator role, to add Knox Manage as a compliance partner.</li>
+<li>Microsoft Intune &mdash; Global Administrator role, to add Knox Manage as a compliance partner.</li>
 <li>Microsoft Entra ID &mdash; Conditional Access Administrator or Security Administrator role, to create Conditional Access policies.</li>
 <li>Knox Manage &mdash; A <span class="glossary-term" data-term="Super admin" data-link="../../../../glossary/n-s#super-admin" data-definition="An administrator role with full permissions across Knox services. In the Knox Admin Portal, a super admin is the first...">super admin</span> account, or an admin account with permissions to manage identity providers and rules.</li>
 </ul>
@@ -5865,7 +5870,7 @@
 
 
 <p><img src="../assets/nc-verify-km-compliance.png" class="image-block-scale-70 img-thumbnail" alt="An image of the Microsoft Intune Partner compliance management page where you can view your Partner status." /></p>
-<p>If the <strong>Last successful sync</strong> doesn&rsquo;t appear, wait a few minutes and refresh the page. If the <strong>Partner status</strong> remains <strong>Inactive</strong>, verify that <a href="#step-three-configure-microsoft-conditional-access-in-knox-manage">Conditional Access is enabled in the Knox Manage console</a>, then save and sync the connection again.</p>
+<p>If the <strong>Last successful sync</strong> doesn&rsquo;t appear, wait a few minutes and refresh the page. If the <strong>Partner status</strong> remains <strong>Inactive</strong>, verify that <a href="#step-three-configure-microsoft-conditional-access-in-knox-manage">Conditional Access is enabled in the Knox Manage console</a>, then save and sync the connection again. If the status is <strong>Pending sync</strong>, then you still need to <a href="configure-third-party-providers#connect-to-microsoft-entra-id">connect Microsoft Entra ID as an IdP</a>.</p>
 <h2 id="step-two-create-a-conditional-access-policy-in-microsoft-entra-id">Step two: Create a Conditional Access policy in Microsoft Entra ID</h2>
 <p>Next, you must create a Conditional Access policy in Microsoft Entra ID. Conditional Access policies grant or block device user access to company resources based on whether users meet pre-configured conditions. For more information on Conditional Access policies, see <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policies" target="_blank">Build a Conditional Access policy</a>.</p>
 <p>For an initial deployment, consider applying the policy to a pilot group first. Emergency access accounts should also be excluded to prevent administrative lockout.</p>
@@ -5879,7 +5884,7 @@
 <li>
 <p>Configure the following settings:</p>
 <ul>
-<li><strong>Users or workload identities</strong> &mdash; Specify the users or groups to which the policy applies. Under <strong>Include</strong>, select <strong>All users</strong> to apply the policy organization-wide, or select specific users and groups for a limited deployment.
+<li><strong>Users</strong> &mdash; Specify the users or groups to which the policy applies. Under <strong>Include</strong>, select <strong>All users</strong> to apply the policy organization-wide, or select specific users and groups for a limited deployment.
 <div class="notice-note"><p>For an initial deployment, consider applying the policy to a pilot group first. Emergency access accounts should also be excluded to prevent administrative lockout.</p></div></li>
 <li><strong>Target resources</strong> &mdash; Specify the resources protected by the policy. Under <strong>Resources (formerly cloud apps)</strong> &gt; <strong>Include</strong>, select <strong>All resources (formerly All cloud apps)</strong> to apply the compliance requirement broadly, or select specific apps based on your organization&rsquo;s access-control requirements.</li>
 <li><strong>Grant</strong> &mdash; Permit access to selected resources only when a device is compliant. Under <strong>Grant access</strong>, select <strong>Require device to be marked as compliant</strong>, and then click <strong>Select</strong>.</li>
@@ -5890,7 +5895,7 @@
 </li>
 </ol>
 <p>The Conditional Access policy is now configured to enforce access based on device compliance status.</p>
-<div class="notice-note"><p>Although Microsoft Entra ID marks the <strong>Users or workload identities</strong> and <strong>Target resources</strong> fields as optional, they’re required for this integration. Conditional Access only evaluates compliance for users or targets that are assigned here.</p></div>
+<div class="notice-note"><p>Although Microsoft Entra ID marks the <strong>Users</strong> and <strong>Target resources</strong> fields as optional, they’re required for this integration. Conditional Access only evaluates compliance for users or targets that are assigned here.</p></div>
 <h2 id="step-three-configure-microsoft-conditional-access-in-knox-manage">Step three: Configure Microsoft Conditional Access in Knox Manage</h2>
 <p>Next, you must configure Conditional Access for your Microsoft Entra ID connection in the Knox Manage new console:</p>
 <ol>
@@ -6071,7 +6076,7 @@
 <p>To verify that the compliance status from Knox Manage is reflected in Microsoft Entra ID:</p>
 <ol>
 <li>In the Microsoft Entra ID admin center, navigate to <strong>Devices</strong> &gt; <strong>All devices</strong>.</li>
-<li>Locate your device and check the <strong>Compliant</strong> column. The value displays as <strong>Compliant</strong> or <strong>Non-compliant</strong>.</li>
+<li>Locate your device and check the <strong>Compliant</strong> column. The value displays as <strong>Yes</strong> or <strong>No</strong>.</li>
 </ol>
 <h2 id="troubleshooting-device-errors">Troubleshooting device errors</h2>
 <p>When a device is marked non-compliant or has other issues, device users may experience the following errors when they try to access a Microsoft 365 app:</p>
