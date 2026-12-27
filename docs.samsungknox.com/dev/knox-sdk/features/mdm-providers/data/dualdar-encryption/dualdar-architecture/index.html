@@ -2849,7 +2849,7 @@
           <div class="l-content-top mb-4">
             <div class="l-breadcrumb">
               <a class="fw-light text-black" href="../../../../../../index.html">Home</a><span> /</span>
-<a class="fw-light text-black" href="../../../../../../knox-sdk">Knox SDK</a><span> /</span>
+<a class="fw-light text-black" href="../../../../../index.html">Knox SDK</a><span> /</span>
 <a class="fw-light text-black" href="../../../../index.html">Features</a><span> /</span>
 <a class="fw-light text-black" href="../../../index.html">MDM Providers</a><span> /</span>
 <a class="fw-light text-black" href="../../index.html">Data</a><span> /</span>
@@ -2861,7 +2861,8 @@
             </div>
             
 
-  
+  <p><span>Last updated December  15th, 2026</span></p>
+
 
     
 
@@ -2880,6 +2881,12 @@
       
       
         
+      
+      
+      
+      
+      
+      
       
       
       
@@ -3011,7 +3018,7 @@
 
 
 <p><img src="../../../../../assets/ddar.png" class="image-block-scale-60 img-thumbnail" alt="ddar.png" /></p>
-<p>The Samsung Knox DualDAR solution provides two separate layers of encryption and key generation. All data placed inside the Workspace is dually encrypted by both layers. The outer layer of the DualDAR solution is built on top of Android&rsquo;s FBE and enhanced by Samsung to meet MDFPP requirements. The inner layer of encryption is based on a framework that will allow an independent third party to install a separate cryptographic module. If no third-party module is installed, the inner layer encrypts file contents with AES-256-CBC and protects the file encryption keys with AES-GCM 256 using Samsung Cryptographic validated FIPS 140-3 modules.</p>
+<p>The Samsung Knox DualDAR solution provides two separate layers of encryption and key generation. All data placed inside the Workspace is dually encrypted by both layers. The outer layer of the DualDAR solution is built on top of Android&rsquo;s FBE and enhanced by Samsung to meet MDFPP requirements. The inner layer of encryption is based on a framework that will allow an independent third party to install a separate cryptographic module. If no third-party module is installed, the inner layer encrypts file contents with AES-256-CBC and protects file encryption keys with AES-256-GCM, using Samsung cryptographic modules that are FIPS 140-3 validated, <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5427" target="_blank">Certificate #5427</a> and <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5428" target="_blank">Certificate #5428</a>.</p>
 <p>Inside the workspace there are two storage locations available to an app, Credential Encrypted (CE) storage and Device Encrypted (DE) storage. The Workspace storage is DualDAR protected and works as CE storage, from an apps standpoint. The Knox framework prevents apps from writing data to any storage space that is not protected by DualDAR.</p>
 <h2 id="architecture">Architecture</h2>
 <p>Samsung Knox DualDAR leverages Android File Based Encryption (FBE) architecture. On a FBE enabled device, every device has two storage locations available to an app:</p>
@@ -3019,14 +3026,14 @@
 <li><strong>Credential Encrypted (CE) storage</strong> &mdash; Default storage location and only available after a user has unlocked the device.</li>
 <li><strong>Device Encrypted (DE) storage</strong> &mdash; Storage location available both during Direct Boot mode and after the user has unlocked the device.</li>
 </ul>
-<p>By default, in Android 9.0 (on a Samsung FBE enabled device) all data is stored in CE storage. CE storage is protected by user credentials, allowing data to only be available after the user has authenticated the device at start-up. After the device is unlocked, CE storage is available as normal. Access to CE storage can be revoked by evicting the CE key from memory. CE key eviction occurs during a device reboot, inactivity timeout, or explicitly removed by an IT admin.</p>
+<p>By default, on a Samsung FBE enabled device, all data is stored in CE storage. CE storage is protected by user credentials, allowing data to only be available after the user has authenticated the device at start-up. After the device is unlocked, CE storage is available as normal. Access to CE storage can be revoked by evicting the CE key from memory. CE key eviction occurs during a device reboot, inactivity timeout, or explicitly removed by an IT admin.</p>
 <p>DE storage is available at all times, even prior to user authentication. An application that is aware of encryption (referred to as crypto aware) can choose to store data in either CE or DE storage. For example, a crypto aware alarm app can store non sensitive information such as date and time information in DE storage so that the alarm can ring even when the device is locked and an end user has not unlocked the device. For more information on Android FBE please see this <a href="https://source.android.com/security/encryption/file-based" target="_blank">article</a>.</p>
 <p>Samsung Knox DualDAR Workspace container storage works as CE storage from an application standpoint. Knox framework will prevent applications from writing data to non-DualDAR protected DE storage. For certain use cases, where an app is aware of both CE and DE storages and needs to write unclassified content to DE storage, the Knox framework allows IT admins to vet/allow an app so it has permission to write to DE storage. This ensures that no app will write sensitive or classified content to DE storage without IT admin approval.</p>
 <h3 id="encryption-layers">Encryption layers</h3>
 <h4 id="outer-layer">Outer layer</h4>
-<p>The outer layer of Samsung Knox DualDAR is built on Android FBE and enhanced by Samsung to meet MDFPP requirements. This layer is implemented through the SoC dedicated to flash storage encryption. Where the SoC could be Qualcomm Integrated Crypto Engine (ICE) or Exynos Flash Memory Protector (FMP).</p>
+<p>The outer layer of Samsung Knox DualDAR is built on Android FBE and enhanced by Samsung to meet MDFPP requirements. The layer uses the device&rsquo;s inline storage-encryption hardware.</p>
 <h4 id="inner-layer">Inner layer</h4>
-<p>The inner layer of encryption is based on a framework that will allow an independent third party to install a separate cryptographic module. If no third-party module is installed, the inner layer encrypts file contents with AES-256-CBC and protects the file encryption keys with AES-GCM 256 using Samsung Cryptographic validated FIPS 140-3 modules. In the inner layer, AES-GCM protects the file encryption keys and AES-CBS encrypts the file contents. File encryption keys are encrypted using AES-GCM 256. It is expected that third party crypto modules would also be FIPS 140-3 validated, though this is up to the customer and vendor providing the library.</p>
+<p>The inner layer of encryption is based on a framework that will allow an independent third party to install a separate cryptographic module. If no third-party module is installed, the inner layer encrypts file contents with AES-256-CBC and protects file encryption keys with AES-256-GCM, using Samsung cryptographic modules that are FIPS 140-3 validated, <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5427" target="_blank">Certificate #5427</a> and <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5428" target="_blank">Certificate #5428</a>. File encryption keys are encrypted using AES-GCM 256. Third party modules are expected to be FIPS 140-3 validated; this is up to the customer and the module vendor. Third party modules are outside Samsung evaluation.</p>
 <h3 id="data-lock-concept">Data Lock Concept</h3>
 <p>When the Workspace container is configured for DualDAR, access to app data inside the container will only be available when the container is unlocked (i.e. the user is actively using the container). When the container (or device as a whole) is locked, the container encryption keys are evicted from memory. In a data lock state, the Samsung device remains powered on but the user is locked out of both the Workspace and device. All sensitive data is protected in Credential Encrypted (CE) storage within the Workspace. CE storage is not available until the user provides both their device and Workspace credentials. The Samsung device can enter this state under two conditions:</p>
 <ol>
@@ -3036,7 +3043,7 @@
 <p>In order to gain access to the CE storage and access sensitive/classified data, the end user is required to authenticate to both layers (device and Workspace).</p>
 <div class="notice-note"><p>When Data Lock is executed in DualDAR DO, it results in device being rebooted.</p></div>
 <h3 id="supported-devices">Supported Devices</h3>
-<p>DualDAR is supported on Galaxy S10, N10, S20, and future flagship models.</p>
+<p>DualDAR is supported on Galaxy S10, N10, S20, and future flagship models. For the devices evaluated, see the NIAP listings for Knox File Encryption <a href="https://www.niap-ccevs.org/products/11713" target="_blank">1.8.0 - Spring</a> and <a href="https://www.niap-ccevs.org/products/11665" target="_blank">1.8.0 - Fall</a>.</p>
 <h3 id="supported-deployment-modes">Supported Deployment Modes</h3>
 <p>The DualDAR solution is an add on to the Knox Platform for Enterprise (KPE) and is available in the following configurations.</p>
 <h3 id="knox-workspace">Knox Workspace</h3>
@@ -3262,7 +3269,7 @@
             
             <li>
               <a
-                href="https://docs.samsungknox.com/dev/fundamentals/support"
+                href="../../../../../../fundamentals/support"
                 class="body-5 d-flex align-items-center text-black fw-light pe-auto text-decoration-none"
                 >Get support</a
               >
